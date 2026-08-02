@@ -1,0 +1,57 @@
+# macOS
+.DS_Store
+
+# Ruby and Bundler
+.bundle/
+vendor/bundle/
+coverage/
+.ruby-gemset
+
+# Runtime output
+tmp/*
+!tmp/.keep
+log/*
+!log/.keep
+*.log
+
+# RSpec
+.rspec_status
+spec/examples.txt
+
+# Sorbet and RuboCop caches
+.sorbet/
+sorbet/cache/
+.rubocop_cache/
+
+# Keep Sorbet configuration and RBI files under version control:
+# sorbet/config
+# sorbet/tapioca/
+# sorbet/rbi/
+
+# Vim and Neovim
+*.swp
+*.swo
+*.swn
+*~
+.vim/
+.nvim/
+.vimrc
+.nvimrc
+Session.vim
+Sessionx.vim
+.netrwhist
+
+# IntelliJ-based IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example

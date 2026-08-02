@@ -1,0 +1,13 @@
+# Sorbet configuration
+--dir
+lib
+--dir
+spec
+--dir
+sorbet/rbi
+--ignore
+doc
+--ignore
+tmp
+--ignore
+vendor/bundle
