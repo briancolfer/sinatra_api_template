@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$project_root"
+
+echo "Installing dependencies..."
+bundle check || bundle install
+
+mkdir -p tmp
+
+echo "Setup complete."
+echo "Start the API with: bin/server"
