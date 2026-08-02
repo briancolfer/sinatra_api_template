@@ -40,7 +40,7 @@ added incrementally using a Red-Green-Refactor workflow.
 Clone the repository and install its dependencies:
 
 ```sh
-git clone <repository-url>
+git clone git@github.com:briancolfer/sinatra_api_template.git
 cd sinatra_api_template
 bin/setup
 ```
