@@ -21,8 +21,9 @@ development of a Sinatra API from the first test to a working service.
 - Combining common development checks with Rake
 - Organizing a small API so it can grow without starting as a large framework
 
-The current application exposes a health endpoint. Additional examples can be
-added incrementally using a Red-Green-Refactor workflow.
+The current application exposes domain-neutral health and version endpoints.
+Additional examples can be added incrementally using a Red-Green-Refactor
+workflow.
 
 ## Technology
 
@@ -88,17 +89,31 @@ Sinatra listens on port `4567` by default. In another terminal, check the
 service:
 
 ```sh
-curl http://localhost:4567/api/v1/health
+curl http://localhost:4567/health
 ```
 
 Example response:
 
 ```json
 {
-  "status": "okay",
+  "status": "okay"
+}
+```
+
+Application release information is available separately:
+
+```sh
+curl http://localhost:4567/version
+```
+
+```json
+{
   "version": "2026.1"
 }
 ```
+
+See [Observability](docs/observability.md) for the scope and design assumptions
+behind these operational endpoints.
 
 ## Running the Tests
 
@@ -130,9 +145,10 @@ The versioned API contract is maintained in:
 openapi/v1.yaml
 ```
 
-The `v1` contract version corresponds to the `/api/v1` URL namespace. It is
-separate from the application release identifier returned by the health
-endpoint.
+The `v1` contract version identifies the consumer API contract and is separate
+from the application release identifier returned by `/version`. Operational
+endpoints such as `/health` and `/version` remain unversioned so monitoring and
+deployment integrations are not coupled to a consumer API version.
 
 Update the OpenAPI description in the same change as any externally observable
 endpoint behavior. For each endpoint, document its request, successful
@@ -218,6 +234,8 @@ types, or generated RBIs.
 │   └── setup
 ├── config.ru
 ├── CONTRIBUTING.md
+├── docs
+│   └── observability.md
 ├── Gemfile
 ├── LICENSE
 ├── openapi
@@ -266,8 +284,8 @@ Future examples can build on this foundation to demonstrate:
 
 - Request validation and consistent JSON errors
 - Service objects for business logic
-- Deployment evaluation endpoints
-- Incident evaluation endpoints
+- Resource creation and retrieval endpoints
+- Filtering, sorting, and pagination
 - Configuration and environment variables
 - Structured logging and observability
 - Authentication and authorization

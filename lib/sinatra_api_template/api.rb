@@ -31,7 +31,7 @@ module SinatraApiTemplate
       def json_body
         request.body.rewind
         body = request.body.read
-        halt_json(400, error: 'request body must contain JSON')
+        halt_json(400, error: 'request body must contain JSON') if body.empty?
 
         JSON.parse(body)
       rescue JSON::ParserError
@@ -39,8 +39,12 @@ module SinatraApiTemplate
       end
     end
 
-    get '/api/v1/health' do
-      JSON.generate(status: 'okay', version: VERSION)
+    get '/health' do
+      JSON.generate(status: 'okay')
+    end
+
+    get '/version' do
+      JSON.generate(version: VERSION)
     end
   end
 end

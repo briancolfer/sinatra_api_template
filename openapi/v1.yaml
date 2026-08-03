@@ -6,7 +6,7 @@ info:
   description: A small, typed JSON API built with Ruby and Sinatra.
 
 paths:
-  /api/v1/health:
+  /health:
     get:
       operationId: getHealth
       summary: Check service health
@@ -19,6 +19,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthResponse'
+  /version:
+    get:
+      operationId: getVersion
+      summary: Get the application version
+      tags:
+        - Operations
+      responses:
+        '200':
+          description: The application version.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionResponse'
 
 components:
   schemas:
@@ -26,11 +39,16 @@ components:
       type: object
       required:
         - status
-        - version
       properties:
         status:
           type: string
           const: okay
+      additionalProperties: false
+    VersionResponse:
+      type: object
+      required:
+        - version
+      properties:
         version:
           type: string
           description: Application release identifier, not the API contract version.
