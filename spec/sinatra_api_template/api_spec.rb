@@ -5,10 +5,7 @@ require 'spec_helper'
 
 RSpec.describe SinatraApiTemplate::API do
   include Rack::Test::Methods
-
-  def app
-    SinatraApiTemplate::API
-  end
+  include OpenapiFirst::Test::Methods[described_class]
 
   before do
     header 'Host', 'localhost'

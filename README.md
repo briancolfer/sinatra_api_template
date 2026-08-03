@@ -13,6 +13,7 @@ development of a Sinatra API from the first test to a working service.
 ## What This Project Demonstrates
 
 - Defining JSON endpoints with Sinatra
+- Describing and contract-testing endpoints with OpenAPI
 - Developing API behavior with RSpec and Rack::Test
 - Applying gradual static typing with Sorbet
 - Generating third-party type definitions with Tapioca
@@ -30,6 +31,7 @@ added incrementally using a Red-Green-Refactor workflow.
 - Puma
 - RSpec
 - Rack::Test
+- OpenAPI 3.1 and openapi_first
 - Sorbet and `sorbet-runtime`
 - Tapioca
 - RuboCop
@@ -115,6 +117,28 @@ bundle exec rspec --format documentation
 Rack::Test exercises the Sinatra application in-process, so the server does
 not need to be running while the specs execute.
 
+The request specs also validate requests and responses against
+`openapi/v1.yaml`. The test suite fails when the implementation does not
+conform to the documented contract or when a documented operation or response
+is not covered.
+
+## OpenAPI Contract
+
+The versioned API contract is maintained in:
+
+```text
+openapi/v1.yaml
+```
+
+The `v1` contract version corresponds to the `/api/v1` URL namespace. It is
+separate from the application release identifier returned by the health
+endpoint.
+
+Update the OpenAPI description in the same change as any externally observable
+endpoint behavior. For each endpoint, document its request, successful
+responses, error responses, and JSON schemas, then cover those operations and
+responses with request specs.
+
 ## Code Quality and Type Checking
 
 Run RuboCop:
@@ -196,6 +220,8 @@ types, or generated RBIs.
 ├── CONTRIBUTING.md
 ├── Gemfile
 ├── LICENSE
+├── openapi
+│   └── v1.yaml
 ├── Rakefile
 ├── lib
 │   ├── sinatra_api_template.rb
@@ -212,6 +238,7 @@ types, or generated RBIs.
 ```
 
 - `lib/sinatra_api_template/api.rb` defines the HTTP API.
+- `openapi/v1.yaml` defines the versioned API contract.
 - `lib/sinatra_api_template/version.rb` defines the application version.
 - `spec/sinatra_api_template/api_spec.rb` contains request-level examples.
 - `sorbet/config` configures the Sorbet type checker.
@@ -221,12 +248,14 @@ types, or generated RBIs.
 
 This repository is designed to make the TDD cycle visible:
 
-1. **Red:** write a focused request spec that describes one API behavior.
-2. **Green:** add the smallest implementation that makes the example pass.
-3. **Refactor:** improve naming and design while the test protects the
+1. **Describe:** update the OpenAPI contract for externally observable
    behavior.
-4. Run the style and type checks.
-5. Commit one understandable change.
+2. **Red:** write a focused request spec that describes one API behavior.
+3. **Green:** add the smallest implementation that makes the example pass.
+4. **Refactor:** improve naming and design while the test protects the
+   behavior.
+5. Run the style, contract, and type checks.
+6. Commit one understandable change.
 
 Keeping each step small makes the project useful for teaching, review, and
 experimentation.

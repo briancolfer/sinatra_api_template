@@ -9,6 +9,7 @@ gem 'sorbet-runtime'
 
 group :development, :test do
   gem 'drb', require: false
+  gem 'openapi_first', require: false
   gem 'rack-test'
   gem 'rake'
   gem 'rspec'
