@@ -96,6 +96,7 @@ GEM
     ruby-progressbar (1.13.0)
     rubydex (0.3.0-arm64-darwin)
     rubydex (0.3.0-x86_64-darwin)
+    rubydex (0.3.0-x86_64-linux)
     simpleidn (0.2.3)
     sinatra (4.2.1)
       logger (>= 1.6.0)
@@ -108,6 +109,7 @@ GEM
       sorbet-static (= 0.6.13392)
     sorbet-runtime (0.6.13392)
     sorbet-static (0.6.13392-universal-darwin)
+    sorbet-static (0.6.13392-x86_64-linux)
     sorbet-static-and-runtime (0.6.13392)
       sorbet (= 0.6.13392)
       sorbet-runtime (= 0.6.13392)
@@ -140,6 +142,7 @@ GEM
 
 PLATFORMS
   universal-darwin
+  x86_64-linux
 
 DEPENDENCIES
   drb
@@ -203,11 +206,13 @@ CHECKSUMS
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   rubydex (0.3.0-arm64-darwin) sha256=19f685610216e4e7f488722ac90dfbc33113a384dd16db309cf939606f4c32dd
   rubydex (0.3.0-x86_64-darwin) sha256=59d20c98b0bf2226f5db5bee14cf57075aa93aa0c3fa0176f496a217691ff7b6
+  rubydex (0.3.0-x86_64-linux) sha256=dfe4026591f226b4a1b53f82f86dc14fad2e7c221ee8a5be99a0a46bf2d58b04
   simpleidn (0.2.3) sha256=08ce96f03fa1605286be22651ba0fc9c0b2d6272c9b27a260bc88be05b0d2c29
   sinatra (4.2.1) sha256=b7aeb9b11d046b552972ade834f1f9be98b185fa8444480688e3627625377080
   sorbet (0.6.13392) sha256=c6a077fe31d9365f8e4364596e72c2c3554077c2d493bdd6e49698a210eb011a
   sorbet-runtime (0.6.13392) sha256=634503d0d9215b3b613c531126dcc0bc91da9ce77f68f7c518236461d74280b1
   sorbet-static (0.6.13392-universal-darwin) sha256=eeb34c12f27fec59b6cd5fb9be3dfb844674e31d666db0f977da055882a878ed
+  sorbet-static (0.6.13392-x86_64-linux) sha256=774960a14a45f8eaf3b2f1e01c2730c0217840ebca33ccbba294f4206e4f58a0
   sorbet-static-and-runtime (0.6.13392) sha256=7ac5f92a2dfc0b98e0e39d41a10f96ad1dc5a16c3222c1a0d362e2ca097f1dfa
   spoom (1.8.7) sha256=81960502cdf23aa991f015988aa5dd43325e23ae4318b8e00d541299cbdb70f6
   tapioca (0.19.2) sha256=938731b07811aee8d23871b1aee8861d464fbaf2cfffbf79a62b0c869a5120ec
